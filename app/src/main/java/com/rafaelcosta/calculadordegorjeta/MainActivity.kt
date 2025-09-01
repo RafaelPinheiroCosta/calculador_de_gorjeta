@@ -14,7 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -26,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -65,7 +69,10 @@ fun CalculadorDeGorjetaApp(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 30.dp),
+            .padding(horizontal = 30.dp)
+            .verticalScroll(
+                rememberScrollState()
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -80,11 +87,13 @@ fun CalculadorDeGorjetaApp(modifier: Modifier = Modifier) {
             value = totalContaTextField,
             onValueChange = { totalContaTextField = it },
             label = stringResource(R.string.total_da_conta),
+            leadingIcon = R.drawable.money
         )
         CampoNumericoEditavel(
             value = porcentagemGorjetaTextField,
             onValueChange = { porcentagemGorjetaTextField = it },
-            label = stringResource(R.string.porcentagen_gorjeta)
+            label = stringResource(R.string.porcentagen_gorjeta),
+            leadingIcon = R.drawable.percent
         )
         ChaveArredondaGorjeta(
             checked = checkedState,
@@ -108,6 +117,7 @@ fun CampoNumericoEditavel(
     value: String = "",
     onValueChange: (String) -> Unit = {},
     label: String = "",
+    leadingIcon : Int,
     keyboardOptions: KeyboardOptions =
         KeyboardOptions(
             keyboardType = KeyboardType.Number
@@ -121,7 +131,10 @@ fun CampoNumericoEditavel(
             .padding(bottom = 20.dp),
         label = { Text(label) },
         singleLine = true,
-        keyboardOptions = keyboardOptions
+        keyboardOptions = keyboardOptions,
+        leadingIcon = {
+            Icon(painterResource(id = leadingIcon), null)
+        }
     )
 }
 @Composable
