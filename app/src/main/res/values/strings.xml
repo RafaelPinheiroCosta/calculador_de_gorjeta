@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Calculador de Gorjeta</string>
+    <string name="calculador_de_gorjeta">Calculador de Gorjeta</string>
+    <string name="valor_da_gorjeta">Valor da Gorjeta: %s</string>
+    <string name="total_da_conta">Total da Conta</string>
+    <string name="porcentagen_gorjeta">% da Gorjeta</string>
+    <string name="arredondar_gorjeta">arredondar gorjeta?</string>
+</resources>
