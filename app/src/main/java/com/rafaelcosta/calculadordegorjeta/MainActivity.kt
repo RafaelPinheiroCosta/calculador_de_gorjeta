@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
 fun CalculadorDeGorjetaApp(modifier: Modifier = Modifier) {
     var totalContaTextField by remember { mutableStateOf("") }
     var porcentagemGorjetaTextField by remember { mutableStateOf("") }
+    var checkedState by remember { mutableStateOf(true) }
     val gorjeta = calcularGorjeta(
         totalContaTextField.toDoubleOrNull() ?: 0.0,
         porcentagemGorjetaTextField.toDoubleOrNull() ?: 15.0
@@ -84,7 +85,11 @@ fun CalculadorDeGorjetaApp(modifier: Modifier = Modifier) {
             onValueChange = { porcentagemGorjetaTextField = it },
             label = stringResource(R.string.porcentagen_gorjeta)
         )
-        ChaveArredondaGorjeta()
+        ChaveArredondaGorjeta(
+            checked = checkedState,
+            onCheckedChange = { checkedState = it }
+        )
+
         Text(
             stringResource(
                 R.string.valor_da_gorjeta,
@@ -118,10 +123,11 @@ fun CampoNumericoEditavel(
         keyboardOptions = keyboardOptions
     )
 }
-
 @Composable
 fun ChaveArredondaGorjeta(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    checked: Boolean = false,
+    onCheckedChange : (Boolean)-> Unit ={},
 ) {
     Row(
         modifier = modifier
@@ -133,8 +139,8 @@ fun ChaveArredondaGorjeta(
             stringResource(R.string.arredondar_gorjeta)
         )
         Switch(
-            checked = false,
-            onCheckedChange = { },
+            checked = checked,
+            onCheckedChange = onCheckedChange,
             modifier= modifier
                 .fillMaxWidth()
                 .wrapContentWidth(Alignment.End)
@@ -142,8 +148,11 @@ fun ChaveArredondaGorjeta(
     }
 }
 
-private fun calcularGorjeta(valorConta: Double, porcentagem: Double = 15.0): String {
-    val gorjeta = valorConta * (porcentagem / 100)
+private fun calcularGorjeta(valorConta: Double, porcentagem: Double = 15.0, checkedState: Boolean = false): String {
+    var gorjeta = valorConta * (porcentagem / 100)
+    if(checkedState){
+        gorjeta = kotlin.math.ceil(gorjeta)
+    }
     return NumberFormat.getCurrencyInstance().format(gorjeta)
 }
 
