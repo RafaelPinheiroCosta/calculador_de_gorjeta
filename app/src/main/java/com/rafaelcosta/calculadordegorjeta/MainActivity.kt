@@ -56,10 +56,11 @@ class MainActivity : ComponentActivity() {
 fun CalculadorDeGorjetaApp(modifier: Modifier = Modifier) {
     var totalContaTextField by remember { mutableStateOf("") }
     var porcentagemGorjetaTextField by remember { mutableStateOf("") }
-    var checkedState by remember { mutableStateOf(true) }
+    var checkedState by remember { mutableStateOf(false) }
     val gorjeta = calcularGorjeta(
         totalContaTextField.toDoubleOrNull() ?: 0.0,
-        porcentagemGorjetaTextField.toDoubleOrNull() ?: 15.0
+        porcentagemGorjetaTextField.toDoubleOrNull() ?: 15.0,
+        checkedState
     )
     Column(
         modifier = modifier
